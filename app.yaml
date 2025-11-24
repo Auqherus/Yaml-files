@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config
+data:
+  FIRST_NAME: "KubeFromMapFirstName"
+  SECOND_NAME: "KubeFromMapSecondName"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+spec:
+  containers:
+    - name: app
+      image: nginx
+      env:
+        - name: APP_NAME
+          value: Kubernetes
+        - name: MY_NAME
+          value: Patryk
+            #- name: FIRST_NAME_APP
+          #valueFrom:
+            #configMapKeyRef:
+              #name: config
+              #key: FIRST_NAME
+      envFrom:
+        - configMapRef:
+            name: config

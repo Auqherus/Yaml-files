@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Prod
+metadata:
+  name: my-app
+spec:
+  - name: test-app
+    image: nginx
